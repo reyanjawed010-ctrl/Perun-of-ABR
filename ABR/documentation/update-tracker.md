@@ -11,8 +11,8 @@
 |-------|------|--------|
 | Phase 0 | Repository foundations (README, LICENSE, CONTRIBUTING, .gitignore) | ☑ Done |
 | Phase 1 | Planning documentation (hardware overview, wiring, pinmap, BOM, roadmap) | ◐ In progress |
-| Phase 2 | Firmware skeleton (config, non-blocking loop, sensor/display/SD/RTC stubs) | ☐ Planned |
-| Phase 3 | Integration (RTC timestamps, CSV logging to SD, TFT display output) | ☐ Planned |
+| Phase 2 | Firmware skeleton (config, non-blocking loop, sensor/display/SD/RTC stubs) | ☑ Done |
+| Phase 3 | Integration (RTC timestamps, CSV logging to SD, TFT display output) | ◐ In progress |
 | Phase 4 | Reliability (error handling, measurement intervals, calibration) | ☐ Planned |
 | Phase 5 | Prototype (physical build, verified wiring diagram, test results, photos) | ☐ Planned |
 | Phase 6 | Release (tagged version, setup/troubleshooting docs) | ☐ Planned |
@@ -23,7 +23,7 @@
 
 | Test | Modules | Result | Date |
 |------|---------|--------|------|
-| Test 1 | MicroSD card reader + AHT20+BMP280 + CJMCU TEMT6000 | All working together | — |
+| Test 1 | MicroSD card reader + AHT20+BMP280 + CJMCU TEMT6000 | All working together; temperature, humidity, and light data logged as CSV to microSD card | — |
 | Test 2 | MicroSD card reader + CJMCU TEMT6000 + AHT20 | Tested and working | — |
 | Test 3 | DS3231 RTC module | Tested individually, working | — |
 
@@ -61,14 +61,14 @@
 - [x] Packed data structs (`EnvReading`, `LightReading`, `DateTime`)
 - [x] `logToSerial()` variadic logging with PROGMEM support
 - [x] `freeRam()` diagnostic
-- [ ] `setupSD()` — implement with SD.begin() inside `spiBeginSD()/spiEndSD()`
+- [◐] `setupSD()` — tested during bench testing (CSV logging to SD with sensor data); firmware driver pending
 - [ ] `setupRTC()` — implement with RTClib, set from `__DATE__` `__TIME__` on first boot
 - [ ] `setupTFT()` — implement with Adafruit_ST7789, splash screen
 - [ ] `setupSensors()` — implement AHT20, BMP280, TEMT6000 initialization
 - [ ] `loopRTC()` — read DS3231, populate `currentTime`
 - [ ] `loopEnvironment()` — read AHT20 + BMP280, validate ranges
 - [ ] `loopLight()` — read analog A0, convert to lux
-- [ ] `loopLog()` — append CSV to SD (`abr_log.csv`)
+- [◐] `loopLog()` — tested during bench testing (CSV logging to SD with temperature, humidity, light); firmware driver pending
 - [ ] `loopDisplay()` — draw readings on TFT (streaming, no framebuffer)
 
 ### Planned module files (not yet created)

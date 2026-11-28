@@ -9,9 +9,11 @@ ABR (ابر) is the weather station hardware project within Perun. It is intende
 
 The physical station has not been built or deployed. Bench tests have been conducted on individual modules:
 
-- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together.
+- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together. Temperature, humidity, and light data were logged as CSV to the microSD card.
 - **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
 - **Test 3:** DS3231 RTC module — tested individually and working.
+
+Integration work (Phase 3) is in progress: sensor readings have been written to CSV on the microSD card during bench testing.
 
 All hardware remains proposed and unverified for the final build.
 

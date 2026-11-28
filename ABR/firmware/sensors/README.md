@@ -26,11 +26,11 @@ Reads and manages all environmental sensors: temperature, humidity, pressure (AH
 ## Current Status
 **STUBBED** — Functions exist in `abr_firmware.ino` but return false / do nothing; data structures are IMPLEMENTED. The AHT20, BMP280, and TEMT6000 sensors have been bench-tested with the MicroSD card reader:
 
-- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together.
+- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together. Temperature, humidity, and light data were logged as CSV to the microSD card.
 - **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
 - **Test 3:** DS3231 RTC module — tested individually and working.
 
-Firmware drivers for these sensors are not yet implemented.
+Firmware drivers for these sensors are not yet implemented, but sensor data was logged to CSV during bench testing.
 
 ## Implementation Status
 | Function / Data Structure | Status | Description |

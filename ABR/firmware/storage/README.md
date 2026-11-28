@@ -22,11 +22,11 @@ Manages MicroSD card for persistent CSV logging of sensor readings with timestam
 ## Current Status
 **STUBBED** — Functions exist in `abr_firmware.ino` but return false / do nothing; SPI transaction helpers are IMPLEMENTED. The MicroSD card reader has been bench-tested:
 
-- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together.
+- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together. Temperature, humidity, and light data were logged as CSV to the microSD card.
 - **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
 - **Test 3:** DS3231 RTC module — tested individually and working.
 
-Firmware drivers for SD card logging are not yet implemented.
+Firmware drivers for SD card logging are not yet implemented, but CSV logging to SD card with sensor data was tested during bench testing.
 
 ## Implementation Status
 | Function / Feature | Status | Description |

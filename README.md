@@ -30,9 +30,11 @@ PERUN is being developed by me alongside my friend and project partner, Susheel.
 
 ABR is in the planning and prototyping phase. Bench tests have been conducted on individual modules:
 
-- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together.
+- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together. Temperature, humidity, and light data were logged as CSV to the microSD card.
 - **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
 - **Test 3:** DS3231 RTC module — tested individually and working.
+
+Integration work (Phase 3) is in progress: sensor readings have been written to CSV on the microSD card during bench testing.
 
 The full weather station has not yet been physically built or deployed. Hardware files, firmware and documentation will be added as development progresses.
 
