@@ -12,9 +12,15 @@
 
 ## Project Status
 
-The physical weather station has **not yet been built**. No components have been purchased, acquired, or tested. All hardware documentation is **proposed / unverified**. No firmware has been written.
+The physical weather station has **not yet been built**. No components have been purchased for the final station. Bench tests have been conducted on individual modules:
 
-Current status: **Planning and documentation phase**. Roadmap Phase 0 and Phase 1 are in development; Phase 2 (firmware skeleton) is planned but blocked until physical hardware is available.
+- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together.
+- **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
+- **Test 3:** DS3231 RTC module — tested individually and working.
+
+All hardware documentation remains **proposed / unverified** for the final build. No firmware has been written.
+
+Current status: **Planning and documentation phase**. Roadmap Phase 0 and Phase 1 are in development; Phase 2 (firmware skeleton) is planned.
 
 ---
 
@@ -159,6 +165,7 @@ Do not overwrite user-created work without permission. If a technical decision a
 - Created `ABR/documentation/roadmap.md`
 - Created `ABR/hardware/BOM.md` (₹830 total, confirmed components)
 - Created `ABR/hardware/pinmap.md` (proposed pin assignments for confirmed components)
+- Bench-tested individual modules: MicroSD card reader, AHT20+BMP280, CJMCU TEMT6000 (Test 1 — all working together); MicroSD card reader, CJMCU TEMT6000, AHT20 (Test 2 — working); DS3231 RTC module (Test 3 — working individually)
 
 ## What Remains
 

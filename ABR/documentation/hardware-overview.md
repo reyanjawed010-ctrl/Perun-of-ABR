@@ -6,7 +6,13 @@ ABR is intended to monitor temperature, relative humidity, atmospheric pressure 
 
 ## Status
 
-ABR is in the planning stage. No physical station has been built. No components have been acquired or tested. All components and connections described here are proposals and are subject to change as the project develops.
+ABR is in the planning stage. No physical station has been built. Individual components have been bench-tested:
+
+- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together.
+- **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
+- **Test 3:** DS3231 RTC module — tested individually and working.
+
+All components and connections described here are proposals for the final build and are subject to change as the project develops.
 
 ---
 

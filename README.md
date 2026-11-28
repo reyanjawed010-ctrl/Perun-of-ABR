@@ -28,7 +28,13 @@ PERUN is being developed by me alongside my friend and project partner, Susheel.
 
 ## Current Status
 
-ABR has currently only been visualised, but has not yet been physically built. Hardware files, firmware and documentation will be added as development progresses.
+ABR is in the planning and prototyping phase. Bench tests have been conducted on individual modules:
+
+- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together.
+- **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
+- **Test 3:** DS3231 RTC module — tested individually and working.
+
+The full weather station has not yet been physically built or deployed. Hardware files, firmware and documentation will be added as development progresses.
 
 This section will be updated as the project moves towards its first prototype.
 

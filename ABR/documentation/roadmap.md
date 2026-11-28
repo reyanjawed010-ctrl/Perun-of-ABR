@@ -64,7 +64,13 @@ Status labels: **Planned**, **In development**, **Implemented**, **Tested**. Onl
 
 ## Current blockers
 
-- No physical hardware has been acquired yet.
-- Exact module variants and logic levels are unverified.
+- No physical hardware has been acquired for the final station.
+- Exact module variants and logic levels are unverified for the final build.
 - No firmware has been written.
-- No measurements or test results exist.
+- No measurements or test results exist for the deployed station.
+
+Bench tests completed on individual modules:
+
+- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together.
+- **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
+- **Test 3:** DS3231 RTC module — tested individually and working.

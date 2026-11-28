@@ -10,7 +10,13 @@
 | SmartElex Bi-Directional Logic Level Converter | 1 | ₹45 |
 | **Total** | | **₹830** |
 
-**Status: proposed.** No components have been purchased, acquired or tested. Prices and availability have not been verified. This is not a final bill of materials.
+**Status: proposed.** No components have been purchased for the final station. Individual components have been bench-tested:
+
+- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together.
+- **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
+- **Test 3:** DS3231 RTC module — tested individually and working.
+
+Prices and availability have not been verified. This is not a final bill of materials.
 
 **Notes:**
 - Prices may vary by region, supplier, and over time.

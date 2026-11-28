@@ -23,7 +23,11 @@ Provides accurate date/time via DS3231 RTC for timestamping log entries and disp
 - **Drift monitoring** — Log temperature-compensated drift stats (DS3231 has ±2 ppm)
 
 ## Current Status
-**STUBBED** — Functions exist in `abr_firmware.ino` but return false / do nothing; data structure is IMPLEMENTED.
+**STUBBED** — Functions exist in `abr_firmware.ino` but return false / do nothing; data structure is IMPLEMENTED. The DS3231 RTC module has been bench-tested:
+
+- **Test 3:** DS3231 RTC module — tested individually and working.
+
+Firmware driver for the RTC is not yet implemented.
 
 ## Implementation Status
 | Function / Data Structure | Status | Description |

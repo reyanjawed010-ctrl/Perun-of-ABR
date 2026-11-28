@@ -1,8 +1,14 @@
 # Pin Map
 
-**Status: proposed, not verified.**
+**Status: proposed, not verified for final build.**
 
-The pin assignments below are based on the confirmed hardware components and have not been tested on physical hardware. They are subject to change as the project develops. Once a physical build is complete and tested, this document will be updated to reflect the confirmed assignments.
+The pin assignments below are based on the confirmed hardware components. Individual modules have been bench-tested:
+
+- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together.
+- **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
+- **Test 3:** DS3231 RTC module — tested individually and working.
+
+The pin assignments are subject to change as the project develops. Once a physical build is complete and tested, this document will be updated to reflect the confirmed assignments.
 
 If a conflict or error is identified at any stage of development, this document should be corrected and the change noted.
 
