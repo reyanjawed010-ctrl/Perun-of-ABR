@@ -6,11 +6,10 @@ Perun is an open-source weather monitoring project focused on making environment
 
 ABR is the hardware component of Perun: a modular weather station designed for both rural and urban environments.
 
-## Measurements
+## Key Measurements
 
 1. Temperature and humidity
-2. Atmospheric pressure
-3. Light intensity
+2. Light intensity
 
 ## Our Principles
 
