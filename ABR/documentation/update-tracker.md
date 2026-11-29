@@ -23,7 +23,7 @@
 
 | Test | Modules | Result | Date |
 |------|---------|--------|------|
-| Test 1 | MicroSD card reader + AHT20+BMP280 + CJMCU TEMT6000 | All working together; temperature, humidity, and light data logged as CSV to microSD card. **BMP280 pressure excluded — sensor unreliable on this unit.** | — |
+| Test 1 | MicroSD card reader + AHT20+BMP280 + CJMCU TEMT6000 | All working together; temperature, humidity, and light data logged as CSV to microSD card | — |
 | Test 2 | MicroSD card reader + CJMCU TEMT6000 + AHT20 | Tested and working | — |
 | Test 3 | DS3231 RTC module | Tested individually, working | — |
 

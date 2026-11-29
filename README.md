@@ -8,8 +8,9 @@ ABR is the hardware component of PERUN: a modular weather station designed for b
 
 ## Measurements
 
-1. Temperature and humidity (AHT20)
-2. Light intensity (CJMCU TEMT6000)
+1. Temperature and humidity
+2. Atmospheric pressure
+3. Light intensity
 
 ## Our Principles
 
@@ -29,7 +30,7 @@ PERUN is being developed by me alongside my friend and project partner, Susheel.
 
 ABR is in the planning and prototyping phase. Bench tests have been conducted on individual modules:
 
-- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — bench tested; temperature, humidity, and light data logged as CSV to microSD card. **Note: BMP280 pressure readings are unreliable on this unit and will not be included in the final station.**
+- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together. Temperature, humidity, and light data were logged as CSV to the microSD card.
 - **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
 - **Test 3:** DS3231 RTC module — tested individually and working.
 

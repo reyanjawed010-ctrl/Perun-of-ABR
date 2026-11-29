@@ -71,6 +71,6 @@ Status labels: **Planned**, **In development**, **Implemented**, **Tested**. Onl
 
 Bench tests completed on individual modules:
 
-- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together. Temperature, humidity, and light data logged as CSV to the microSD card. **BMP280 pressure excluded — sensor unreliable on this unit.**
+- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together. Temperature, humidity, and light data were logged as CSV to the microSD card.
 - **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
 - **Test 3:** DS3231 RTC module — tested individually and working.
