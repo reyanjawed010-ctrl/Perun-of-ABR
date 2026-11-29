@@ -23,7 +23,7 @@ ABR is the hardware component of Perun: a modular weather station designed for b
 
 Suggestions, ideas and contributions are welcome.
 
-Perun is being developed by me alongside my friend and project partner, Susheel, Yashasvi and Virat. A huge thanks to him for being part of this project.
+Perun is being developed by me alongside my friends and project partners, Susheel, Yashasvi and Virat. A huge thanks to him for being part of this project.
 
 ## Current Status
 
