@@ -1,10 +1,10 @@
 # Perun
 
-PERUN is an open-source weather monitoring project focused on making environmental data accessible through affordable, modular and locally buildable technology.
+Perun is an open-source weather monitoring project focused on making environmental data accessible through affordable, modular and locally buildable technology.
 
 # ABR — The Weather Station
 
-ABR is the hardware component of PERUN: a modular weather station designed for both rural and urban environments.
+ABR is the hardware component of Perun: a modular weather station designed for both rural and urban environments.
 
 ## Measurements
 
@@ -24,7 +24,7 @@ ABR is the hardware component of PERUN: a modular weather station designed for b
 
 Suggestions, ideas and contributions are welcome.
 
-PERUN is being developed by me alongside my friend and project partner, Susheel. A huge thanks to him for being part of this project.
+Perun is being developed by me alongside my friend and project partner, Susheel, Yashasvi and Virat. A huge thanks to him for being part of this project.
 
 ## Current Status
 
