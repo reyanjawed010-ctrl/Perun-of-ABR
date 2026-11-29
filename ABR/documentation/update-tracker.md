@@ -27,7 +27,7 @@
 | Test 2 | MicroSD card reader + CJMCU TEMT6000 + AHT20 | Tested and working | — |
 | Test 3 | DS3231 RTC module | Tested individually, working | — |
 
-**Not yet tested:** ST7789 TFT display, SmartElex level converter, full integrated station
+**Acquired, not tested:** ST7789 TFT display. **Not yet acquired/tested:** SmartElex level converter, full integrated station
 
 ---
 
@@ -84,8 +84,8 @@
 
 ## Next Immediate Steps
 
-1. Acquire remaining untested hardware (ST7789 TFT, SmartElex level converter if not already on hand)
-2. Verify ST7789 TFT works with the Uno via the level converter
+1. Verify ST7789 TFT works with the Uno via the level converter (display acquired, not yet tested)
+2. Acquire SmartElex level converter if not already on hand
 3. Implement `setupSD()` and `loopLog()` for CSV logging
 4. Implement `setupRTC()` and `loopRTC()` for timestamps
 5. Implement `setupSensors()`, `loopEnvironment()`, `loopLight()`

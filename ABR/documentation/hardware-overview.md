@@ -50,7 +50,7 @@ The MicroSD module and the ST7789 TFT display share the SPI bus and each require
 | CJMCU TEMT6000 | Ambient light intensity | Analog (A0) | 3.3 V | Proposed, not acquired | Confirm module variant and analog output range |
 | DS3231 | Real-time clock | I²C | 5 V | Proposed, not acquired | Confirm module variant, battery type and I²C address |
 | MicroSD module | Local data storage | SPI | 3.3 V logic | Proposed, not acquired | Confirm logic voltage, level shifting and CS pin |
-| GoldenMorning 1.9" ST7789 TFT | Local display | SPI | 3.3 V logic | Proposed, not acquired | Confirm module voltage, level shifting and control pin layout |
+| GoldenMorning 1.9" ST7789 TFT | Local display | SPI | 3.3 V logic | Acquired, not tested | Confirm module voltage, level shifting and control pin layout |
 | SmartElex Bi-Directional Logic Level Converter | 5 V ↔ 3.3 V level shifting | — | 5 V / 3.3 V | Proposed, not acquired | Confirm converter pinout and channel count |
 
 ### Supporting components
