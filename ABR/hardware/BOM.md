@@ -27,7 +27,7 @@
 - [ ] Check the current price.
 - [ ] Check the datasheet and confirm the logic level of each module.
 - [ ] Check the module variant and pinout.
-- [ ] Confirm compatibility with the Arduino Uno R3.
+- [ ] Confirm compatibility with the Arduino Uno R3's 5v architecture.
 - [ ] Check power requirements and confirm the power supply can meet them.
 - [ ] Determine whether level shifters or external regulators are needed.
 - [ ] Record the exact module ordered once purchased.
