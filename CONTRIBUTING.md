@@ -73,7 +73,7 @@ This project is licensed under the MIT License — see the [LICENSE](../LICENSE)
 
 ## AI assistance
 
-This project uses AI tools (OpenCode, Nemotron 3 Ultra) for coding assistance. All design decisions, review and responsibility remain with the human maintainers. AI-generated content must be verified before committing.
+This project uses AI tools (OpenCode, Nemotron 3 Ultra) for coding assistance, because quite frankly i suck at coding. All design decisions, review and responsibility remain with the human maintainers. AI-generated content must be verified before committing, which i actually do.
 
 ## Questions
 
