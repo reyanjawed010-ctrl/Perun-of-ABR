@@ -2,13 +2,13 @@
 
 ## Purpose
 
-ABR is intended to monitor temperature, relative humidity, atmospheric pressure and light intensity. The design prioritises affordability, modularity, reproducibility, reliability and simplicity.
+ABR is intended to monitor temperature, relative humidity and light intensity. The design prioritises affordability, modularity, reproducibility, reliability and simplicity.
 
 ## Status
 
 ABR is in the planning stage. No physical station has been built. Individual components have been bench-tested:
 
-- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together. Temperature, humidity, and light data were logged as CSV to the microSD card.
+- **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — bench tested together; temperature, humidity, and light data logged as CSV to microSD card. **Note: BMP280 pressure readings are unreliable on this unit and will not be included in the final station.**
 - **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
 - **Test 3:** DS3231 RTC module — tested individually and working.
 
@@ -46,7 +46,8 @@ The MicroSD module and the ST7789 TFT display share the SPI bus and each require
 | Component | Role | Interface | Power rail | Status | Verification needed |
 |-----------|------|-----------|------------|--------|---------------------|
 | Arduino Uno R3 | Main microcontroller | — | External 5 V | Proposed, not acquired | Confirm board variant and logic level |
-| AHT20+BMP280 | Temperature, relative humidity and atmospheric pressure | I²C | 3.3 V | Proposed, not acquired | Confirm module regulator, 5 V tolerance and I²C addresses |
+| AHT20 | Temperature and relative humidity | I²C | 3.3 V | Proposed, not acquired | Confirm module regulator, 5 V tolerance and I²C addresses |
+| BMP280 | Atmospheric pressure | I²C | 3.3 V | Excluded — sensor unreliable on this unit | Not included in final station |
 | CJMCU TEMT6000 | Ambient light intensity | Analog (A0) | 3.3 V | Proposed, not acquired | Confirm module variant and analog output range |
 | DS3231 | Real-time clock | I²C | 5 V | Proposed, not acquired | Confirm module variant, battery type and I²C address |
 | MicroSD module | Local data storage | SPI | 3.3 V logic | Proposed, not acquired | Confirm logic voltage, level shifting and CS pin |
