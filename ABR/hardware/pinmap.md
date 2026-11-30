@@ -31,24 +31,15 @@ The DS3231 and AHT20+BMP280 module share the I²C bus. Each device has a differe
 | DS3231 RTC | GND | GND | — | — |
 | AHT20+BMP280 | SDA | A4 | 3.3 V | Shared I²C bus |
 | AHT20+BMP280 | SCL | A5 | 3.3 V | Shared I²C bus |
+| 0.96 inch OLED display | SDA | A4 | 3.3 V | Shared I²C bus; address typically 0x3C (some variants 0x3D) — verify |
+| 0.96 inch OLED display | SCL | A5 | 3.3 V | Shared I²C bus |
 | AHT20+BMP280 | GND | GND | — | — |
 
 ---
 
 ## SPI bus — D11 (MOSI), D12 (MISO), D13 (SCK)
 
-The ST7789 TFT display and the MicroSD module share the SPI bus. Each device requires its own chip-select (CS) line to avoid conflicts.
-
-### ST7789 TFT display (1.9", 170×320)
-
-| Signal | Arduino pin | Notes |
-|--------|-------------|-------|
-| CS | D10 | Chip select — active low |
-| DC/RS | D7 | Data/command select |
-| RST | D8 | Reset line; some modules use the Arduino reset pin instead |
-| MOSI | D11 | Shared SPI bus |
-| MISO | D12 | Shared SPI bus |
-| SCK | D13 | Shared SPI bus |
+The MicroSD card reader uses the SPI bus. The 0.96 inch OLED display is on the shared I2C bus (A4/A5) and no longer uses the SPI bus or a chip-select line.
 
 ### MicroSD Card Reader Module
 
@@ -82,7 +73,7 @@ The ST7789 TFT display and the MicroSD module share the SPI bus. Each device req
 
 ## SmartElex Bi-Directional Logic Level Converter
 
-Used to shift 5 V logic signals from the Arduino Uno R3 to 3.3 V logic for modules that are not 5 V tolerant (ST7789 TFT, MicroSD module, AHT20+BMP280). Verify the specific converter's pinout before wiring — it does not use Arduino digital pins; it sits between the Uno and the modules on their signal lines.
+Used to shift 5 V logic signals from the Arduino Uno R3 to 3.3 V logic for modules that are not 5 V tolerant (MicroSD module, AHT20+BMP280; OLED module — verify per variant). Verify the specific converter's pinout before wiring — it does not use Arduino digital pins; it sits between the Uno and the modules on their signal lines.
 
 ---
 
@@ -106,7 +97,7 @@ The Arduino Uno R3 operates at **5 V logic**. Several confirmed modules operate 
 |--------|--------------------------|---------------|----------------------|
 | DS3231 RTC | 3.3 V–5 V | Many modules include a regulator | Verify |
 | AHT20+BMP280 | 3.3 V | Not assumed — verify | Likely |
-| ST7789 TFT | 3.3 V logic | Not assumed — verify | Likely |
+| 0.96 inch OLED display | 3.3 V (some modules accept 5 V VCC) | Verify — many modules include a regulator | Likely, check variant |
 | MicroSD module | 3.3 V logic | Most modules include regulator/shifter | Verify |
 | CJMCU TEMT6000 | 3.3 V–5 V | Depends on module variant | Verify |
 

@@ -4,7 +4,7 @@
  * Sensor drivers added in Phase 2 (when hardware available).
  * 
  * Updated with:
- * - SPI transaction guards for TFT/SD bus sharing
+ * - SPI transaction guards for SD bus sharing (OLED is on I2C)
  * - AVR Watchdog Timer (WDT)
  * - Memory-efficient patterns (no full-frame buffers, fixed stacks, PROGMEM)
  * - Comprehensive error handling with retry/recovery
@@ -18,7 +18,8 @@
 // #include <Wire.h>           // I²C
 // #include <SPI.h>            // SPI
 // #include <SD.h>             // MicroSD
-// #include <Adafruit_ST7789.h> // TFT
+// #include <Adafruit_SSD1306.h> // 0.96 inch OLED (I2C)
+// #include <Adafruit_GFX.h>     // GFX core for OLED
 // #include <Adafruit_AHTX0.h> // AHT20
 // #include <Adafruit_BMP280.h> // BMP280
 // #include <RTClib.h>         // DS3231
@@ -30,7 +31,7 @@
 // SPI settings (2x):       ~16 bytes
 // Log line buffer:         128 bytes (LOG_BUFFER_SIZE)
 // Serial TX buffer:        ~64 bytes (hardware)
-// TFT line buffer:         ~0 bytes (streaming, no framebuffer)
+// OLED text:              ~0 bytes (no framebuffer on Uno)
 // I2C buffers (Wire):      ~32 bytes each (rx/tx)
 // Stack reserve:           ~500+ bytes for ISR + nested calls
 //
@@ -50,16 +51,14 @@ enum class ErrorCode : uint8_t {
   ERR_AHT20_READ     = 9,
   ERR_BMP280_READ    = 10,
   ERR_LIGHT_READ     = 11,
-  ERR_TFT_INIT       = 12,
-  ERR_TFT_COMM       = 13,
+  ERR_OLED_INIT      = 12,
+  ERR_OLED_COMM      = 13,
   ERR_WATCHDOG_RESET = 14,
   ERR_UNKNOWN        = 255
 };
 
 // ── SPI transaction settings (PROGMEM to save RAM) ─────────────────────────
-// TFT: ST7789 typically uses SPI_MODE0, up to 40 MHz (but Uno max is 8 MHz)
-// SD:  SPI_MODE0, up to 25 MHz (Uno: 4 MHz safe with level shifter)
-const SPISettings SPI_SETTINGS_TFT PROGMEM = SPISettings(8000000, MSBFIRST, SPI_MODE0);
+// SD: SPI_MODE0, up to 25 MHz (Uno: 4 MHz safe with level shifter)
 const SPISettings SPI_SETTINGS_SD  PROGMEM = SPISettings(4000000, MSBFIRST, SPI_MODE0);
 
 // ── Global state ───────────────────────────────────────────────────────────
@@ -72,7 +71,7 @@ unsigned long lastWatchdog   = 0;
 
 bool sdCardReady   = false;
 bool rtcReady      = false;
-bool tftReady      = false;
+bool oledReady     = false;
 bool sensorsReady  = false;
 
 // Error tracking for diagnostics
@@ -105,13 +104,13 @@ void setupPins();
 void setupWatchdog();
 bool setupSD();
 bool setupRTC();
-bool setupTFT();
+bool setupOLED();
 bool setupSensors();
 void loopRTC();
 void loopEnvironment();
 void loopLight();
 void loopLog();
-void loopDisplay();
+void loopOLED();
 void loopWatchdog();
 void logToSerial(const char* fmt, ...);
 void recordError(ErrorCode code, const char* context);
@@ -120,20 +119,8 @@ void recordError(ErrorCode code, const char* context);
 // Wrapper functions ensure proper transaction guards and CS pin management.
 // Call these instead of raw SPI.transfer() for any SPI device.
 
-inline void spiBeginTFT() {
-  digitalWrite(PIN_TFT_CS, LOW);
-  digitalWrite(PIN_SD_CS, HIGH);   // Ensure SD deselected
-  SPI.beginTransaction(SPI_SETTINGS_TFT);
-}
-
-inline void spiEndTFT() {
-  SPI.endTransaction();
-  digitalWrite(PIN_TFT_CS, HIGH);
-}
-
 inline void spiBeginSD() {
   digitalWrite(PIN_SD_CS, LOW);
-  digitalWrite(PIN_TFT_CS, HIGH);  // Ensure TFT deselected
   SPI.beginTransaction(SPI_SETTINGS_SD);
 }
 
@@ -154,14 +141,14 @@ void setup() {
 
   sdCardReady  = setupSD();
   rtcReady     = setupRTC();
-  tftReady     = setupTFT();
+  oledReady    = setupOLED();
   sensorsReady = setupSensors();
 
   logToSerial(PSTR("ABR firmware initialised"));
-  logToSerial(PSTR("SD: %s  RTC: %s  TFT: %s  Sensors: %s"),
+  logToSerial(PSTR("SD: %s  RTC: %s  OLED: %s  Sensors: %s"),
               sdCardReady ? PSTR("OK") : PSTR("FAIL"),
               rtcReady ? PSTR("OK") : PSTR("FAIL"),
-              tftReady ? PSTR("OK") : PSTR("FAIL"),
+              oledReady ? PSTR("OK") : PSTR("FAIL"),
               sensorsReady ? PSTR("OK") : PSTR("FAIL"));
   
   lastWatchdog = millis();
@@ -181,7 +168,7 @@ void loop() {
   if (sensorsReady && now - lastEnvRead   >= INTERVAL_ENV)     { loopEnvironment(); lastEnvRead  = now; }
   if (sensorsReady && now - lastLightRead >= INTERVAL_LIGHT)   { loopLight();     lastLightRead = now; }
   if (sdCardReady  && now - lastLogWrite  >= INTERVAL_LOG)     { loopLog();       lastLogWrite  = now; }
-  if (tftReady     && now - lastDisplay   >= INTERVAL_DISPLAY) { loopDisplay();   lastDisplay   = now; }
+  if (oledReady    && now - lastDisplay   >= INTERVAL_DISPLAY) { loopOLED();   lastDisplay   = now; }
 }
 
 // ── Module implementations (stubs - implement when hardware arrives) ───────
@@ -193,12 +180,7 @@ void setupSerial() {
 
 void setupPins() {
   // SPI CS pins - init HIGH (deselected) before SPI.begin()
-  pinMode(PIN_TFT_CS,   OUTPUT); digitalWrite(PIN_TFT_CS,   HIGH);
   pinMode(PIN_SD_CS,    OUTPUT); digitalWrite(PIN_SD_CS,    HIGH);
-  
-  // TFT control pins
-  pinMode(PIN_TFT_DC,   OUTPUT);
-  pinMode(PIN_TFT_RST,  OUTPUT);
   
   // Light sensor
   pinMode(PIN_LIGHT_OUT, INPUT);
@@ -234,15 +216,13 @@ bool setupRTC() {
   return false;
 }
 
-bool setupTFT() {
-  // TODO: Implement with SPI transaction guards
+bool setupOLED() {
+  // TODO: Implement with Wire (I2C)
   // Example pattern:
-  //   spiBeginTFT();
-  //   tft.init(TFT_WIDTH, TFT_HEIGHT);
-  //   tft.setRotation(TFT_ROTATION);
-  //   spiEndTFT();
-  //   Draw splash screen (streaming, no framebuffer)
-  recordError(ErrorCode::ERR_TFT_INIT, PSTR("setupTFT: hardware not present"));
+  //   Wire.beginTransmission(ADDR_OLED);
+  //   if (Wire.endTransmission() == 0) { initialise Adafruit_SSD1306(OLED_WIDTH, OLED_HEIGHT) }
+  //   Draw splash screen (no framebuffer on Uno)
+  recordError(ErrorCode::ERR_OLED_INIT, PSTR("setupOLED: hardware not present"));
   return false;
 }
 
@@ -282,12 +262,11 @@ void loopLog() {
   // Flush periodically to ensure data persistence
 }
 
-void loopDisplay() {
-  // TODO: Draw current readings on TFT using spiBeginTFT()/spiEndTFT()
-  // STREAMING ONLY - no full framebuffer
-  // Draw text/primitives directly via TFT library calls within transaction
-  // Handle display sleep / rotation
-  // On comm failure: recordError, tftReady = false
+void loopOLED() {
+  // TODO: Draw current readings on OLED via Wire (I2C)
+  // NO FRAMEBUFFER on Uno - draw text/primitives directly
+  // Handle OLED sleep / rotation
+  // On comm failure: recordError, oledReady = false
 }
 
 void loopWatchdog() {
@@ -365,13 +344,6 @@ int freeRam() {
 
 // SPI transaction-safe byte transfer (for raw register access if needed)
 /*
-uint8_t spiTransferTFT(uint8_t data) {
-  spiBeginTFT();
-  uint8_t result = SPI.transfer(data);
-  spiEndTFT();
-  return result;
-}
-
 uint8_t spiTransferSD(uint8_t data) {
   spiBeginSD();
   uint8_t result = SPI.transfer(data);

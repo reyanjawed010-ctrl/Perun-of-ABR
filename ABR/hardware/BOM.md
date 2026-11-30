@@ -6,9 +6,9 @@
 | MicroSD Card Reader Module | 1 | ₹39 |
 | CJMCU TEMT6000 Ambient Light Sensor | 1 | ₹89 |
 | AHT20 + BMP280 Temperature, Humidity & Pressure Module | 1 | ₹149 |
-| GoldenMorning 1.9" ST7789 TFT Display (170×320) | 1 | ₹289 |
+| 0.96 inch SSD1306 OLED Display (128×64, I²C) | 1 | ₹129 |
 | SmartElex Bi-Directional Logic Level Converter | 1 | ₹45 |
-| **Total** | | **₹830** |
+| **Total** | | **₹670** |
 
 **Status: Aquired.** All of the coponents have been purchased for the final station. Individual components have been bench-tested:
 
@@ -20,6 +20,7 @@
 - Prices may vary by region, supplier, and over time.
 - Clone and third-party module variants can differ significantly. Always verify the specific board received.
 - Do not substitute components without checking compatibility and updating the documentation.
+- 0.96 inch OLED modules commonly use I2C address 0x3C (some variants use 0x3D) — confirm the address of the specific module before wiring.
 - No purchases have been made yet.
 
 **Verification before purchase:**

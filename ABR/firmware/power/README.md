@@ -8,7 +8,7 @@ Manages power consumption, supply monitoring, and low-power operation for the AB
 - **Supply:** USB (5 V) or external 7–12 V via barrel jack / Vin
 - **Regulators:** Uno onboard 5 V (≈500 mA) and 3.3 V (≈150 mA) — limited current
 - **Sensors/Modules:** All 3.3 V logic via SmartElex bi-directional level converter
-- **Display:** ST7789 TFT (backlight is main consumer)
+- **Display:** 0.96 inch SSD1306 OLED (I2C, no backlight)
 - **Storage:** MicroSD card (spikes during write)
 
 ## Planned Responsibilities
@@ -47,8 +47,8 @@ Manages power consumption, supply monitoring, and low-power operation for the AB
 
 ## Notes
 - Uno R3 has limited low-power options vs. modern MCUs; consider deep sleep only if battery-powered
-- 3.3 V regulator on Uno is weak (150 mA) — TFT + SD + sensors may exceed; measure actual draw
+- 3.3 V regulator on Uno is weak (150 mA) — OLED + SD + sensors may exceed; measure actual draw
 - Level converter is always-on; factor its quiescent current
 - If solar/battery added later, this module expands to MPPT, charge control, SoC estimation
 - Keep it simple for Phase 2; add sophistication only when deployment demands it
-- **Voltage warning:** All 3.3 V modules (ST7789, MicroSD, AHT20+BMP280) require the SmartElex level converter. The DS3231 may be 5 V tolerant — verify your specific module.
+- **Voltage warning:** All 3.3 V modules (MicroSD, AHT20+BMP280; OLED module — verify per variant) require the SmartElex level converter unless confirmed 5 V tolerant. The DS3231 may be 5 V tolerant — verify your specific module.

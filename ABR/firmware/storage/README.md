@@ -5,7 +5,7 @@ Manages MicroSD card for persistent CSV logging of sensor readings with timestam
 
 ## Hardware
 - **Module:** Generic MicroSD card reader (SPI)
-- **Interface:** SPI (shared with ST7789 TFT)
+- **Interface:** SPI (SD only; the display moved to I2C)
 - **Pins (from config.h, verified against pinmap.md):**
   - CS: D4 (active low)
   - MOSI: D11, MISO: D12, SCK: D13 (shared SPI bus)
@@ -62,7 +62,7 @@ timestamp,temp_c,humidity_rh,pressure_hpa,lux
 - `SD.h` (Arduino SD library) or `SdFat` (more robust, larger)
 
 ## Notes
-- **SPI bus contention:** Always use `spiBeginSD()`/`spiEndSD()` for SD operations and `spiBeginTFT()`/`spiEndTFT()` for TFT operations. These helpers manage CS pins automatically.
+- **SPI bus contention:** Always use `spiBeginSD()`/`spiEndSD()` for SD operations. The OLED is on I2C and does not share the SPI bus.
 - **Power loss safety:** Call `storage_flush()` before sleep or on low-voltage warning.
 - **Card wear:** Minimise writes — batch at `INTERVAL_LOG` (60 s default). Avoid `sync()` on every row.
 - **Filename strategy:** Single file `abr_log.csv` for simplicity. Rotate daily/monthly only if file size becomes an issue.

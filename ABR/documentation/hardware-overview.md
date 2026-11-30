@@ -29,13 +29,14 @@ All components and connections described here are proposals for the final build 
         |                      |                      |
    I²C bus (A4/A5)        SPI bus (D11–D13)      Analog
         |                      |                      |
- AHT20+BMP280      ST7789 TFT (CS: D10)      CJMCU TEMT6000 (A0)
+ AHT20+BMP280      0.96 inch OLED (I2C: 0x3C)      CJMCU TEMT6000 (A0)
  (temp, humidity,   MicroSD (CS: D4)          Ambient light
  pressure)
  DS3231 RTC
+ 0.96 inch OLED (128x64, I2C, address 0x3C typical)
 ```
 
-The MicroSD module and the ST7789 TFT display share the SPI bus and each require a dedicated chip-select line. I²C devices share the same two wires and are distinguished by their addresses. The exact requirements depend on the specific module variants used.
+The MicroSD module uses the SPI bus (chip-select D4). The 0.96 inch OLED display is on the shared I2C bus (A4/A5). I²C devices share the same two wires and are distinguished by their addresses. The exact requirements depend on the specific module variants used.
 
 ---
 
@@ -50,7 +51,7 @@ The MicroSD module and the ST7789 TFT display share the SPI bus and each require
 | CJMCU TEMT6000 | Ambient light intensity | Analog (A0) | 3.3 V | Proposed, not acquired | Confirm module variant and analog output range |
 | DS3231 | Real-time clock | I²C | 5 V | Proposed, not acquired | Confirm module variant, battery type and I²C address |
 | MicroSD module | Local data storage | SPI | 3.3 V logic | Proposed, not acquired | Confirm logic voltage, level shifting and CS pin |
-| GoldenMorning 1.9" ST7789 TFT | Local display | SPI | 3.3 V logic | Acquired, not tested | Confirm module voltage, level shifting and control pin layout |
+| 0.96 inch SSD1306 OLED | Local display | I2C | 3.3 V (verify variant) | Proposed, not acquired | Confirm I2C address (typically 0x3C), logic voltage and level shifting |
 | SmartElex Bi-Directional Logic Level Converter | 5 V ↔ 3.3 V level shifting | — | 5 V / 3.3 V | Proposed, not acquired | Confirm converter pinout and channel count |
 
 ### Supporting components
@@ -68,7 +69,7 @@ The MicroSD module and the ST7789 TFT display share the SPI bus and each require
 
 ## Power and logic levels
 
-The Arduino Uno R3 operates at **5 V logic**. Several confirmed modules — including the AHT20+BMP280, ST7789 TFT and MicroSD module — are commonly designed for **3.3 V logic**.
+The Arduino Uno R3 operates at **5 V logic**. Several confirmed modules — including the AHT20+BMP280 and MicroSD module; the OLED module logic level must be verified per variant — are commonly designed for **3.3 V logic**.
 
 **Do not assume that a 3.3 V module is 5 V tolerant.** Connecting a 5 V logic signal to a 3.3 V module input without verification risks damaging the module.
 
@@ -77,7 +78,7 @@ The Arduino Uno R3 operates at **5 V logic**. Several confirmed modules — incl
 | DS3231 RTC | 3.3 V–5 V | Many modules include a regulator | Verify |
 | AHT20+BMP280 | 3.3 V | Not assumed — verify | Likely |
 | CJMCU TEMT6000 | 3.3 V–5 V | Depends on module variant | Verify |
-| ST7789 TFT | 3.3 V | Not assumed — verify | Likely |
+| 0.96 inch OLED | 3.3 V (some variants accept 5 V VCC) | Verify — many modules include a regulator | Likely, check variant |
 | MicroSD module | 3.3 V | Most modules include regulator/shifter | Verify |
 
 Where a module is not 5 V tolerant and does not include level shifting, the SmartElex Bi-Directional Logic Level Converter is required. Check each datasheet before making any connections.

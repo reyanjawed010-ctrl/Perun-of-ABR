@@ -24,7 +24,7 @@ All hardware remains proposed and unverified for the final build.
 | [Hardware overview](hardware-overview.md) | In development | Architecture, components, power/logic levels, open questions |
 | [Wiring](wiring.md) | In development | Bus overview, connection notes, pre-wiring checklist |
 | [Pin map](../hardware/pinmap.md) | In development | Proposed Arduino pin assignments, I²C addresses, voltage compatibility |
-| [Bill of materials](../hardware/BOM.md) | In development | 6 confirmed components, ₹830 total, verification checklist |
+| [Bill of materials](../hardware/BOM.md) | In development | 6 confirmed components, ₹670 total, verification checklist |
 | [Roadmap](roadmap.md) | In development | 6-phase development plan with status labels |
 
 ## Quick links

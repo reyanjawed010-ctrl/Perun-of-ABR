@@ -20,10 +20,7 @@ Pull-up resistors may already be present on the modules. Multiple modules on the
 
 ### SPI — D11 (MOSI), D12 (MISO), D13 (SCK)
 
-The ST7789 TFT display and the MicroSD module share the SPI bus. Each device has its own chip-select line:
-
-- ST7789 TFT — CS on **D10**
-- MicroSD module — CS on **D4**
+The MicroSD module uses the SPI bus (chip-select on D4). The 0.96 inch OLED display is on the shared I2C bus (A4/A5) and does not use the SPI bus.
 
 Only one SPI device is active at a time, determined by which chip-select line is pulled low.
 
@@ -40,7 +37,7 @@ The Arduino Uno R3 operates at **5 V logic**. Many modules in the proposed desig
 | DS3231 RTC | 3.3 V–5 V | Many modules include a regulator; verify |
 | AHT20+BMP280 | 3.3 V | Verify whether the module includes level shifting |
 | CJMCU TEMT6000 | 3.3 V–5 V | Depends on module variant |
-| ST7789 TFT | 3.3 V | Some modules include level shifting; verify |
+| 0.96 inch OLED | 3.3 V (some variants accept 5 V VCC) | Verify — many modules include a regulator |
 | MicroSD module | 3.3 V | Most modules include a regulator and level shifter; verify |
 
 ---
@@ -61,7 +58,7 @@ The Arduino Uno R3 operates at **5 V logic**. Many modules in the proposed desig
 | DS3231 RTC | I²C | A4 (SDA), A5 (SCL) | 5 V | Confirm address (0x68) and module variant |
 | AHT20+BMP280 | I²C | A4 (SDA), A5 (SCL) | 3.3 V | Confirm addresses and 5 V tolerance |
 | CJMCU TEMT6000 | Analog | A0 | 3.3 V–5 V | Confirm analog output range |
-| ST7789 TFT | SPI | D10 (CS), D8 (RESET), D7 (DC), D11, D12, D13 | 3.3 V logic | Confirm control pin layout and level shifting |
+| 0.96 inch OLED | I2C | A4 (SDA), A5 (SCL) | 3.3 V (verify module variant) | Confirm I2C address (typically 0x3C) and level shifting |
 | MicroSD module | SPI | D4 (CS), D11, D12, D13 | 3.3 V logic | Confirm level shifting and FAT32 compatibility |
 
 See the [pin map](../hardware/pinmap.md) for the full proposed assignments.

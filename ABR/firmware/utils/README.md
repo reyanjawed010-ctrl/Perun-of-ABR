@@ -22,7 +22,7 @@ Common helper functions, macros, and data structures used across firmware module
 | `recordError()` | IMPLEMENTED | `abr_firmware.ino` — error tracking with timestamp/context |
 | `freeRam()` | IMPLEMENTED | `abr_firmware.ino` — AVR heap/stack diagnostic |
 | `i2cReadWithRetry()` | PLANNED | Commented template in `abr_firmware.ino` |
-| `spiTransferTFT()` / `spiTransferSD()` | PLANNED | Commented templates in `abr_firmware.ino` |
+| `spiTransferSD()` | PLANNED | Commented template in `abr_firmware.ino` |
 | `interval_elapsed()` | PLANNED | — |
 | `fmt_float()` / `fmt_iso8601()` | PLANNED | — |
 | Validation helpers (`valid_temp`, etc.) | PLANNED | — |

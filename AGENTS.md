@@ -35,7 +35,7 @@ All development decisions must follow these principles:
 5. **Reliability** — Dependable measurements over unnecessary features.
 6. **Simplicity** — Avoid overengineering.
 
-## Confirmed Hardware Components (BOM — ₹830 total)
+## Confirmed Hardware Components (BOM — ₹670 total)
 
 | Component | Qty | Price | Interface | Notes |
 |-----------|-----|-------|-----------|-------|
@@ -43,9 +43,9 @@ All development decisions must follow these principles:
 | MicroSD Card Reader Module | 1 | ₹39 | SPI | Local data storage |
 | CJMCU TEMT6000 Ambient Light Sensor | 1 | ₹89 | Analog (A0) | Light intensity |
 | AHT20 + BMP280 Module | 1 | ₹149 | I²C | Temp, humidity, pressure |
-| GoldenMorning 1.9" ST7789 TFT | 1 | ₹289 | SPI | Local display |
+| 0.96 inch SSD1306 OLED | 1 | ₹129 | I2C | Local display |
 | SmartElex Bi-Directional Logic Level Converter | 1 | ₹45 | — | 5 V ↔ 3.3 V |
-| **Total** | | **₹830** | | |
+| **Total** | | **₹670** | | |
 
 **Not included:** Rain gauge (removed by user decision).
 
@@ -59,16 +59,16 @@ All development decisions must follow these principles:
 |-----|--------|-----|--------|-------|
 | I²C | SDA | A4 | DS3231, AHT20+BMP280 | Shared bus |
 | I²C | SCL | A5 | DS3231, AHT20+BMP280 | Shared bus |
-| SPI | MOSI | D11 | ST7789 TFT, MicroSD | Shared bus |
-| SPI | MISO | D12 | ST7789 TFT, MicroSD | Shared bus |
-| SPI | SCK | D13 | ST7789 TFT, MicroSD | Shared bus |
-| SPI | CS | D10 | ST7789 TFT | Active low |
+| SPI | MOSI | D11 | MicroSD | Shared bus |
+| SPI | MISO | D12 | MicroSD | Shared bus |
+| SPI | SCK | D13 | MicroSD | Shared bus |
+| I2C | SDA | A4 | 0.96 inch OLED | Shared bus, address typically 0x3C — verify |
 | SPI | CS | D4 | MicroSD | Active low |
-| SPI | DC | D7 | ST7789 TFT | Data/command |
-| SPI | RST | D8 | ST7789 TFT | Reset |
+| I2C | SCL | A5 | 0.96 inch OLED | Shared bus |
+
 | Analog | OUT | A0 | CJMCU TEMT6000 | Light sensor |
 | Power | 5 V | — | DS3231 | Uno regulated output |
-| Power | 3.3 V | — | AHT20+BMP280, TFT, MicroSD | Limited current capacity |
+| Power | 3.3 V | — | AHT20+BMP280, MicroSD, OLED (verify variant) | Limited current capacity |
 
 **Critical:** Arduino Uno R3 is 5 V logic. Many modules are 3.3 V. Use the SmartElex level converter where required. Verify every pin assignment against datasheets before wiring. No hardware testing done yet.
 
@@ -170,7 +170,7 @@ Do not overwrite user-created work without permission. If a technical decision a
 ## What Remains
 
 - **Phase 2: Firmware skeleton** — `abr_firmware.ino`, `config.h` implemented as stubs. Sensor module drivers pending hardware.
-- **Phase 3: Integration** — RTC timestamps, CSV logging, TFT display output. **In progress** — CSV logging to microSD card with temperature, humidity, and light data tested during bench testing.
+- **Phase 3: Integration** — RTC timestamps, CSV logging, OLED display output. **In progress** — CSV logging to microSD card with temperature, humidity, and light data tested during bench testing.
 - **Phase 4: Reliability** — Error handling, measurement intervals, calibration.
 - **Phase 5: Prototype** — Physical build, test results, photos, verified wiring diagram.
 - **Phase 6: Release** — Tagged version, setup/troubleshooting docs.
