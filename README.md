@@ -32,6 +32,9 @@ ABR is in the planning and prototyping phase. Bench tests have been conducted on
 - **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together. Temperature, humidity, and light data were logged as CSV to the microSD card.
 - **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
 - **Test 3:** DS3231 RTC module — tested individually and working.
+- **Test 4:** 0.96" OLED display — tested individually and working. The TFT display could not be tested because its breakout adapter is not available.
+- **Test 5:** Light, humidity and temperature readings — all three displaying correctly on the OLED.
+- **Test 5.5:** Rain prediction using temperature and humidity — tested and working.
 
 Integration work (Phase 3) is in progress: sensor readings have been written to CSV on the microSD card during bench testing.
 
