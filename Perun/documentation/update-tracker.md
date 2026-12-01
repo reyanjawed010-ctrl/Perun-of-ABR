@@ -1,4 +1,4 @@
-# ABR Update Tracker
+# Perun Update Tracker
 
 **Purpose:** Track progress from planning to the final built-and-tested weather station.
 **Status labels:** `☐` Planned | `◐` In progress | `☑` Done | `⛔` Blocked

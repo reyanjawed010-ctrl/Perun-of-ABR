@@ -1,14 +1,15 @@
 #include <Wire.h>
 #include <SPI.h>
 #include <SD.h>
-#include <RTClib.h>
+#include <Adafruit_AHTX0.h>
 
-RTC_DS3231 rtc;
+Adafruit_AHTX0 aht;
 
 const int SD_CS = 4;
+const int LIGHT_PIN = A0;
 
 const int TOTAL_READINGS = 10;
-const char FILE_NAME[] = "RTC_TEST.CSV";
+const char FILE_NAME[] = "TEST2.CSV";
 
 void setup() {
   Serial.begin(115200);
@@ -18,26 +19,20 @@ void setup() {
 
   Serial.println();
   Serial.println("==============================");
-  Serial.println("   PERUN - TEST 3 LOGGER");
+  Serial.println("   Abr - TEST 2 LOGGER");
   Serial.println("==============================");
 
-  // DS3231 RTC
-  Serial.println("[1] Checking DS3231 RTC...");
+  // AHT20
+  Serial.println("[1] Checking AHT20...");
 
-  if (!rtc.begin()) {
-    Serial.println("ERROR: DS3231 RTC NOT DETECTED!");
+  if (!aht.begin()) {
+    Serial.println("ERROR: AHT20 NOT DETECTED!");
     while (1) {
       delay(1000);
     }
   }
 
-  // If RTC lost power, set from compile time
-  if (rtc.lostPower()) {
-    Serial.println("RTC lost power, setting default time from compile...");
-    rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));
-  }
-
-  Serial.println("DS3231 RTC: READY");
+  Serial.println("AHT20: READY");
 
   // SD card
   Serial.println("[2] Checking SD card...");
@@ -55,7 +50,7 @@ void setup() {
   Serial.println("SD CARD: READY");
 
   // Open CSV file
-  Serial.println("[3] Opening RTC_TEST.CSV...");
+  Serial.println("[3] Opening TEST2.CSV...");
 
   bool newFile = !SD.exists(FILE_NAME);
 
@@ -69,7 +64,9 @@ void setup() {
   }
 
   if (newFile) {
-    logFile.println("Reading,Date,Time,Unix_Timestamp");
+    logFile.println(
+      "Reading,Temperature_C,Humidity_Percent,Light_ADC"
+    );
     logFile.flush();
   }
 
@@ -79,27 +76,22 @@ void setup() {
   // Data collection
   for (int i = 1; i <= TOTAL_READINGS; i++) {
 
-    DateTime now = rtc.now();
+    sensors_event_t humidity, temperature;
+    aht.getEvent(&humidity, &temperature);
+
+    int light = analogRead(LIGHT_PIN);
 
     // Save data
     logFile.print(i);
     logFile.print(",");
 
-    logFile.print(now.year());
-    logFile.print("/");
-    logFile.print(now.month(), DEC);
-    logFile.print("/");
-    logFile.print(now.day(), DEC);
+    logFile.print(temperature.temperature, 2);
     logFile.print(",");
 
-    logFile.print(now.hour(), DEC);
-    logFile.print(":");
-    logFile.print(now.minute(), DEC);
-    logFile.print(":");
-    logFile.print(now.second(), DEC);
+    logFile.print(humidity.relative_humidity, 2);
     logFile.print(",");
 
-    logFile.println(now.unixtime());
+    logFile.println(light);
 
     logFile.flush();
 
@@ -108,22 +100,16 @@ void setup() {
     Serial.print(i);
     Serial.print("/10 | ");
 
-    Serial.print("Date: ");
-    Serial.print(now.year());
-    Serial.print("/");
-    Serial.print(now.month(), DEC);
-    Serial.print("/");
-    Serial.print(now.day(), DEC);
-    Serial.print(" ");
+    Serial.print("Temperature: ");
+    Serial.print(temperature.temperature, 2);
+    Serial.print(" C | ");
 
-    Serial.print("Time: ");
-    Serial.print(now.hour(), DEC);
-    Serial.print(":");
-    Serial.print(now.minute(), DEC);
-    Serial.print(":");
-    Serial.print(now.second(), DEC);
-    Serial.print(" | Unix: ");
-    Serial.println(now.unixtime());
+    Serial.print("Humidity: ");
+    Serial.print(humidity.relative_humidity, 2);
+    Serial.print(" % | ");
+
+    Serial.print("Light: ");
+    Serial.println(light);
 
     if (i < TOTAL_READINGS) {
       delay(2000);
@@ -133,8 +119,8 @@ void setup() {
   logFile.close();
 
   Serial.println("------------------------------");
-  Serial.println("TEST 3 COMPLETE!");
-  Serial.println("FILE: RTC_TEST.CSV");
+  Serial.println("TEST 2 COMPLETE!");
+  Serial.println("FILE: TEST2.CSV");
   Serial.println("10 READINGS RECORDED");
   Serial.println("SD CARD FILE CLOSED SAFELY");
 }

@@ -1,14 +1,14 @@
-# AGENTS.md — PI Coding Agent Instructions for ABR (Perun Project)
+# AGENTS.md — PI Coding Agent Instructions for Perun (Abr Project)
 
 ## Project Identity
 
-- **Project**: Perun (broader software + open-source hardware ecosystem)
-- **Hardware**: ABR (ابر) — low-cost, modular weather monitoring station
+- **Project**: Abr (broader software + open-source hardware ecosystem)
+- **Hardware**: Perun (ابر) — low-cost, modular weather monitoring station
 - **Primary platform**: Arduino Uno R3
 - **Development approach**: Open-source, modular, community-driven
 - **License**: MIT
-- **Repository**: `praveenshabnam010-ctrl/Perun-of-ABR` (public, `main` branch)
-- **Clone path**: `/home/samimj/Projects/Perun-of-ABR`
+- **Repository**: `praveenshabnam010-ctrl/Abr-of-Perun` (public, `main` branch)
+- **Clone path**: `/home/samimj/Projects/Abr-of-Perun`
 
 ## Project Status
 
@@ -24,7 +24,7 @@ Current status: **Planning and documentation phase**. Roadmap Phase 0 and Phase 
 
 ---
 
-## Core Objectives (from ABR guide)
+## Core Objectives (from Perun guide)
 
 All development decisions must follow these principles:
 
@@ -75,12 +75,12 @@ All development decisions must follow these principles:
 ## Repository Structure (current)
 
 ```
-Perun-of-ABR/
+Abr-of-Perun/
 ├── README.md
 ├── LICENSE (MIT)
 ├── CONTRIBUTING.md
 ├── .gitignore
-└── ABR/
+└── Perun/
     ├── documentation/
     │   ├── index.md
     │   ├── hardware-overview.md
@@ -91,11 +91,11 @@ Perun-of-ABR/
         └── pinmap.md
 ```
 
-**No `ABR/firmware/` directory exists yet.** Firmware development (Phase 2) is blocked until physical hardware is available for testing.
+**No `Perun/firmware/` directory exists yet.** Firmware development (Phase 2) is blocked until physical hardware is available for testing.
 
 ---
 
-## Rules for Working on This Project (from ABR guide)
+## Rules for Working on This Project (from Perun guide)
 
 ### Things you MUST NOT do
 - Do not invent hardware specifications.
@@ -154,17 +154,17 @@ Do not overwrite user-created work without permission. If a technical decision a
 
 ## What Has Been Done (by the coding agent)
 
-- Cloned `praveenshabnam010-ctrl/Perun-of-ABR` to `/home/samimj/Projects/Perun-of-ABR`
+- Cloned `praveenshabnam010-ctrl/Abr-of-Perun` to `/home/samimj/Projects/Abr-of-Perun`
 - Added `.gitignore` (Arduino build artefacts, IDE files, secrets)
 - Added `CONTRIBUTING.md` with contribution guidelines, coding standards, AI assistance note
 - Switched `LICENSE` from GPL-3.0 to MIT
 - Updated `README.md` footer attribution (OpenCode + NVIDIA Nemotron 3 Ultra)
-- Created `ABR/documentation/index.md`
-- Created `ABR/documentation/hardware-overview.md` (updated for confirmed components)
-- Created `ABR/documentation/wiring.md` (updated for confirmed components)
-- Created `ABR/documentation/roadmap.md`
-- Created `ABR/hardware/BOM.md` (₹830 total, confirmed components)
-- Created `ABR/hardware/pinmap.md` (proposed pin assignments for confirmed components)
+- Created `Perun/documentation/index.md`
+- Created `Perun/documentation/hardware-overview.md` (updated for confirmed components)
+- Created `Perun/documentation/wiring.md` (updated for confirmed components)
+- Created `Perun/documentation/roadmap.md`
+- Created `Perun/hardware/BOM.md` (₹830 total, confirmed components)
+- Created `Perun/hardware/pinmap.md` (proposed pin assignments for confirmed components)
 - Bench-tested individual modules: MicroSD card reader, AHT20+BMP280, CJMCU TEMT6000 (Test 1 — all working together; temperature, humidity, and light data logged as CSV to microSD card); MicroSD card reader, CJMCU TEMT6000, AHT20 (Test 2 — working); DS3231 RTC module (Test 3 — working individually)
 
 ## What Remains
@@ -187,9 +187,9 @@ This project uses AI tools (OpenCode, NVIDIA Nemotron 3 Ultra) for coding assist
 |------|---------|
 | `README.md` | Project overview, status, principles |
 | `CONTRIBUTING.md` | Contribution guidelines, coding standards |
-| `ABR/documentation/hardware-overview.md` | Architecture, components, power/logic levels |
-| `ABR/documentation/wiring.md` | Bus overview, connection notes, pre-wiring checklist |
-| `ABR/hardware/pinmap.md` | Proposed Arduino pin assignments |
-| `ABR/hardware/BOM.md` | Component list with prices |
-| `ABR/documentation/roadmap.md` | Development phases and status |
-| `ABR/documentation/index.md` | Documentation index |
+| `Perun/documentation/hardware-overview.md` | Architecture, components, power/logic levels |
+| `Perun/documentation/wiring.md` | Bus overview, connection notes, pre-wiring checklist |
+| `Perun/hardware/pinmap.md` | Proposed Arduino pin assignments |
+| `Perun/hardware/BOM.md` | Component list with prices |
+| `Perun/documentation/roadmap.md` | Development phases and status |
+| `Perun/documentation/index.md` | Documentation index |

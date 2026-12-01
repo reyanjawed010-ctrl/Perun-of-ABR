@@ -1,7 +1,7 @@
 # Power Management Module
 
 ## Purpose
-Manages power consumption, supply monitoring, and low-power operation for the ABR weather station.
+Manages power consumption, supply monitoring, and low-power operation for the Perun weather station.
 
 ## Hardware Context
 - **MCU:** Arduino Uno R3 (ATmega328P, 5 V logic, 16 MHz)

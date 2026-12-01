@@ -1,16 +1,16 @@
-# Contributing to Perun and ABR
+# Contributing to Abr and Perun
 
-Thank you for your interest in Perun and ABR. Contributions of all sizes are welcome, including hardware design, firmware, documentation, testing and constructive review.
+Thank you for your interest in Abr and Perun. Contributions of all sizes are welcome, including hardware design, firmware, documentation, testing and constructive review.
 
 ## Project scope
 
-Perun is the broader open-source software and hardware ecosystem. ABR is the weather station hardware project within Perun.
+Abr is the broader open-source software and hardware ecosystem. Perun is the weather station hardware project within Abr.
 
-Keep ABR-specific files separate from broader Perun documentation. Do not present planned features as implemented or tested features.
+Keep Perun-specific files separate from broader Abr documentation. Do not present planned features as implemented or tested features.
 
 ## Before you start
 
-- Read the README and the documentation in `ABR/documentation/`.
+- Read the README and the documentation in `Perun/documentation/`.
 - Inspect the existing work before proposing changes.
 - Open an issue before making major architectural, hardware or cost-affecting changes.
 - Do not overwrite or rewrite existing working work without permission.

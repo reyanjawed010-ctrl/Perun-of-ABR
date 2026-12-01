@@ -1,5 +1,5 @@
 /**
- * ABR Weather Station — Firmware Skeleton
+ * Perun Weather Station — Firmware Skeleton
  * Phase 2: Basic structure, non-blocking loop.
  * Sensor drivers added in Phase 2 (when hardware available).
  * 
@@ -144,7 +144,7 @@ void setup() {
   oledReady    = setupOLED();
   sensorsReady = setupSensors();
 
-  logToSerial(PSTR("ABR firmware initialised"));
+  logToSerial(PSTR("Perun firmware initialised"));
   logToSerial(PSTR("SD: %s  RTC: %s  OLED: %s  Sensors: %s"),
               sdCardReady ? PSTR("OK") : PSTR("FAIL"),
               rtcReady ? PSTR("OK") : PSTR("FAIL"),

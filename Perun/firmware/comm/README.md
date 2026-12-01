@@ -1,7 +1,7 @@
 # Communication Module
 
 ## Purpose
-Handles all external communication for the ABR weather station. Currently reserved for future use.
+Handles all external communication for the Perun weather station. Currently reserved for future use.
 
 ## Planned Responsibilities
 - **Serial/USB** — Primary debug and configuration interface (implemented in `abr_firmware.ino` as `logToSerial()`)

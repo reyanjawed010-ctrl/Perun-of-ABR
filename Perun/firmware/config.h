@@ -1,5 +1,5 @@
 /**
- * ABR Weather Station — Configuration
+ * Perun Weather Station — Configuration
  * Pin assignments and measurement intervals.
  * Update if hardware changes.
  *
@@ -25,7 +25,7 @@
 
 // ── Compile-time architecture check ───────────────────────────────────────
 #ifndef ARDUINO_ARCH_AVR
-#error "ABR firmware targets AVR architecture (Arduino Uno R3). Unsupported board."
+#error "Perun firmware targets AVR architecture (Arduino Uno R3). Unsupported board."
 #endif
 
 // ── Pin assignments (Arduino Uno R3) ──────────────────────────────────────

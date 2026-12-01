@@ -1,10 +1,10 @@
-# Perun
+# Abr
 
-Perun is an open-source weather monitoring project focused on making environmental data accessible through affordable, modular and locally buildable technology.
+Abr is an open-source weather monitoring project focused on making environmental data accessible through affordable, modular and locally buildable technology.
 
-# ABR — The Weather Station
+# Perun — The Weather Station
 
-ABR is the hardware component of Perun: a modular weather station designed for both rural and urban environments.
+Perun is the hardware component of Abr: a modular weather station designed for both rural and urban environments.
 
 ## Key Measurements
 
@@ -23,11 +23,11 @@ ABR is the hardware component of Perun: a modular weather station designed for b
 
 Suggestions, ideas and contributions are welcome.
 
-Perun is being developed by me alongside my friends and project partners, Susheel, Yashasvi and Virat. A huge thanks to him for being part of this project.
+Abr is being developed by me alongside my friends and project partners, Susheel, Yashasvi and Virat. A huge thanks to him for being part of this project.
 
 ## Current Status
 
-ABR is in the planning and prototyping phase. Bench tests have been conducted on individual modules:
+Perun is in the planning and prototyping phase. Bench tests have been conducted on individual modules:
 
 - **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together. Temperature, humidity, and light data were logged as CSV to the microSD card.
 - **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.

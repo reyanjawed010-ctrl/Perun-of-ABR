@@ -2,11 +2,11 @@
 
 ## Purpose
 
-ABR is intended to monitor temperature, relative humidity, atmospheric pressure and light intensity. The design prioritises affordability, modularity, reproducibility, reliability and simplicity.
+Perun is intended to monitor temperature, relative humidity, atmospheric pressure and light intensity. The design prioritises affordability, modularity, reproducibility, reliability and simplicity.
 
 ## Status
 
-ABR is in the planning stage. No physical station has been built. Individual components have been bench-tested:
+Perun is in the planning stage. No physical station has been built. Individual components have been bench-tested:
 
 - **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together. Temperature, humidity, and light data were logged as CSV to the microSD card.
 - **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.

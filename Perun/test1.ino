@@ -19,7 +19,7 @@ void setup() {
   delay(1000);
 
   Serial.println("==============================");
-  Serial.println("   PERUN - TEST 1 LOGGER");
+  Serial.println("   Abr - TEST 1 LOGGER");
   Serial.println("==============================");
 
   // AHT20
