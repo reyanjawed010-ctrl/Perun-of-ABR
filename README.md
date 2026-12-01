@@ -1,10 +1,10 @@
-# Abr
+# Nimbus
 
-Abr is an open-source weather monitoring project focused on making environmental data accessible through affordable, modular and locally buildable technology.
+Nimbus is an open-source weather monitoring project focused on making environmental data accessible through affordable, modular and locally buildable technology.
 
 # Perun — The Weather Station
 
-Perun is the hardware component of Abr: a modular weather station designed for both rural and urban environments.
+Perun is the hardware component of Nimbus: a modular weather station designed for both rural and urban environments.
 
 ## Key Measurements
 
@@ -23,7 +23,7 @@ Perun is the hardware component of Abr: a modular weather station designed for b
 
 Suggestions, ideas and contributions are welcome.
 
-Abr is being developed by me alongside my friends and project partners, Susheel, Yashasvi and Virat. A huge thanks to him for being part of this project.
+Nimbus is being developed by me alongside my friends and project partners, Susheel, Yashasvi and Virat. A huge thanks to him for being part of this project.
 
 ## Current Status
 

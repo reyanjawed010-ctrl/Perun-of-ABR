@@ -19,7 +19,7 @@ void setup() {
 
   Serial.println();
   Serial.println("==============================");
-  Serial.println("   Abr - TEST 2 LOGGER");
+  Serial.println("   Nimbus - TEST 2 LOGGER");
   Serial.println("==============================");
 
   // AHT20

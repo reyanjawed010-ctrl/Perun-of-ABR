@@ -1,6 +1,6 @@
 # Perun Documentation
 
-Perun (ابر) is the weather station hardware project within Abr. It is intended to be an affordable, modular and reproducible station for monitoring local environmental conditions.
+Perun (ابر) is the weather station hardware project within Nimbus. It is intended to be an affordable, modular and reproducible station for monitoring local environmental conditions.
 
 ## Current status
 

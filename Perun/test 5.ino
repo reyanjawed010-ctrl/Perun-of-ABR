@@ -47,7 +47,7 @@ void loop() {
     do {
 
       display.setFont(u8g2_font_6x10_tf);
-      display.drawStr(0, 10, "Abr | LIVE DATA");
+      display.drawStr(0, 10, "Nimbus | LIVE DATA");
       display.drawHLine(0, 14, 128);
 
       display.setFont(u8g2_font_fub20_tf);

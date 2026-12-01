@@ -1,14 +1,14 @@
-# AGENTS.md — PI Coding Agent Instructions for Perun (Abr Project)
+# AGENTS.md — PI Coding Agent Instructions for Perun (Nimbus Project)
 
 ## Project Identity
 
-- **Project**: Abr (broader software + open-source hardware ecosystem)
+- **Project**: Nimbus (broader software + open-source hardware ecosystem)
 - **Hardware**: Perun (ابر) — low-cost, modular weather monitoring station
 - **Primary platform**: Arduino Uno R3
 - **Development approach**: Open-source, modular, community-driven
 - **License**: MIT
-- **Repository**: `praveenshabnam010-ctrl/Abr-of-Perun` (public, `main` branch)
-- **Clone path**: `/home/samimj/Projects/Abr-of-Perun`
+- **Repository**: `praveenshabnam010-ctrl/Nimbus-of-Perun` (public, `main` branch)
+- **Clone path**: `/home/samimj/Projects/Nimbus-of-Perun`
 
 ## Project Status
 
@@ -75,7 +75,7 @@ All development decisions must follow these principles:
 ## Repository Structure (current)
 
 ```
-Abr-of-Perun/
+Nimbus-of-Perun/
 ├── README.md
 ├── LICENSE (MIT)
 ├── CONTRIBUTING.md
@@ -154,7 +154,7 @@ Do not overwrite user-created work without permission. If a technical decision a
 
 ## What Has Been Done (by the coding agent)
 
-- Cloned `praveenshabnam010-ctrl/Abr-of-Perun` to `/home/samimj/Projects/Abr-of-Perun`
+- Cloned `praveenshabnam010-ctrl/Nimbus-of-Perun` to `/home/samimj/Projects/Nimbus-of-Perun`
 - Added `.gitignore` (Arduino build artefacts, IDE files, secrets)
 - Added `CONTRIBUTING.md` with contribution guidelines, coding standards, AI assistance note
 - Switched `LICENSE` from GPL-3.0 to MIT

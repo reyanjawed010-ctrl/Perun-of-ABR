@@ -1,12 +1,12 @@
-# Contributing to Abr and Perun
+# Contributing to Nimbus and Perun
 
-Thank you for your interest in Abr and Perun. Contributions of all sizes are welcome, including hardware design, firmware, documentation, testing and constructive review.
+Thank you for your interest in Nimbus and Perun. Contributions of all sizes are welcome, including hardware design, firmware, documentation, testing and constructive review.
 
 ## Project scope
 
-Abr is the broader open-source software and hardware ecosystem. Perun is the weather station hardware project within Abr.
+Nimbus is the broader open-source software and hardware ecosystem. Perun is the weather station hardware project within Nimbus.
 
-Keep Perun-specific files separate from broader Abr documentation. Do not present planned features as implemented or tested features.
+Keep Perun-specific files separate from broader Nimbus documentation. Do not present planned features as implemented or tested features.
 
 ## Before you start
 

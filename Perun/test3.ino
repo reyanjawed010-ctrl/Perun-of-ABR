@@ -18,7 +18,7 @@ void setup() {
 
   Serial.println();
   Serial.println("==============================");
-  Serial.println("   Abr - TEST 3 LOGGER");
+  Serial.println("   Nimbus - TEST 3 LOGGER");
   Serial.println("==============================");
 
   // DS3231 RTC
