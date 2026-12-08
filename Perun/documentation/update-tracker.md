@@ -26,6 +26,7 @@
 | Test 1 | MicroSD card reader + AHT20+BMP280 + CJMCU TEMT6000 | All working together; temperature, humidity, and light data logged as CSV to microSD card | — |
 | Test 2 | MicroSD card reader + CJMCU TEMT6000 + AHT20 | Tested and working | — |
 | Test 3 | DS3231 RTC module | Tested individually, working | — |
+| Test 6 | MicroSD card reader + AHT20 + CJMCU TEMT6000 + DS3231 RTC + 0.96" OLED | All modules tested and working together; temperature, humidity and light data with RTC timestamps logged as CSV to microSD card and shown on OLED — successful with the microSD card and everything else. (BMP280 pressure excluded — its hardware is not working.) | — |
 
 **Acquired, not tested:** 0.96 inch OLED display. **Not yet acquired/tested:** SmartElex level converter, full integrated station
 

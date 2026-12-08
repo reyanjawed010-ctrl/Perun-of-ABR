@@ -35,6 +35,7 @@ Perun is in the planning and prototyping phase. Bench tests have been conducted 
 - **Test 4:** 0.96" OLED display — tested individually and working. The TFT display could not be tested because its breakout adapter is not available.
 - **Test 5:** Light, humidity and temperature readings — all three displaying correctly on the OLED.
 - **Test 5.5:** Rain prediction using temperature and humidity — tested and working.
+- **Test 6:** Full integration — MicroSD card reader, AHT20, CJMCU TEMT6000, DS3231 RTC and 0.96" OLED display — all modules tested and working together. Temperature, humidity and light data with RTC timestamps were logged as CSV to the microSD card and shown on the OLED. (BMP280 pressure excluded — its hardware is not working.) **Successful with the microSD card and everything else.**
 
 Integration work (Phase 3) is in progress: sensor readings have been written to CSV on the microSD card during bench testing.
 
