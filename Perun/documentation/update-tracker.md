@@ -26,9 +26,12 @@
 | Test 1 | MicroSD card reader + AHT20+BMP280 + CJMCU TEMT6000 | All working together; temperature, humidity, and light data logged as CSV to microSD card | — |
 | Test 2 | MicroSD card reader + CJMCU TEMT6000 + AHT20 | Tested and working | — |
 | Test 3 | DS3231 RTC module | Tested individually, working | — |
-| Test 6 | MicroSD card reader + AHT20 + CJMCU TEMT6000 + DS3231 RTC + 0.96" OLED | All modules tested and working together; temperature, humidity and light data with RTC timestamps logged as CSV to microSD card and shown on OLED — successful with the microSD card and everything else. (BMP280 pressure excluded — its hardware is not working.) | — |
+| Test 4 | 0.96 inch SSD1306 OLED display | Tested individually, working (TFT could not be tested — breakout adapter unavailable) | — |
+| Test 5 | AHT20 + CJMCU TEMT6000 + 0.96 inch OLED | Light, humidity, and temperature readings displaying correctly on the OLED | — |
+| Test 5.5 | AHT20 + CJMCU TEMT6000 + 0.96 inch OLED | Experimental rain indicator using temperature trend and humidity — tested and working | — |
+| Test 6 | MicroSD card reader + AHT20 + CJMCU TEMT6000 + DS3231 RTC + 0.96" OLED | All modules tested and working together; temperature, humidity and light data with RTC timestamps logged as CSV (`WEATHER6.CSV`) to microSD card and shown on OLED — successful with the microSD card and everything else. (BMP280 pressure excluded — its hardware is not working.) | — |
 
-**Acquired, not tested:** 0.96 inch OLED display. **Not yet acquired/tested:** SmartElex level converter, full integrated station
+**Not working:** BMP280 pressure sensor on the current AHT20+BMP280 module. **Pending:** Permanent station build, enclosure, and porting bench-tested drivers into `Perun/firmware/`.
 
 ---
 
@@ -54,7 +57,7 @@
 - [x] Architecture guard (AVR only)
 - [x] SPI settings (SD 4MHz MODE0)
 
-### abr_firmware.ino (skeleton — stubs awaiting hardware)
+### perun_firmware.ino (skeleton — stubs awaiting integration)
 - [x] Non-blocking main loop with per-module scheduling
 - [x] SPI transaction guards (spiBeginSD/EndSD); OLED uses I2C via Wire
 - [x] AVR Watchdog Timer (8s timeout, `wdt_reset()` every 1s)
@@ -63,14 +66,14 @@
 - [x] `logToSerial()` variadic logging with PROGMEM support
 - [x] `freeRam()` diagnostic
 - [◐] `setupSD()` — tested during bench testing (CSV logging to SD with sensor data); firmware driver pending
-- [ ] `setupRTC()` — implement with RTClib, set from `__DATE__` `__TIME__` on first boot
-- [ ] `setupOLED()` implement with Adafruit_SSD1306 over I2C, splash screen, splash screen
-- [ ] `setupSensors()` — implement AHT20, BMP280, TEMT6000 initialization
-- [ ] `loopRTC()` — read DS3231, populate `currentTime`
-- [ ] `loopEnvironment()` — read AHT20 + BMP280, validate ranges
-- [ ] `loopLight()` — read analog A0, convert to lux
-- [◐] `loopLog()` — tested during bench testing (CSV logging to SD with temperature, humidity, light); firmware driver pending
-- [ ] `loopOLED()` draw readings on OLED (no framebuffer on Uno)
+- [◐] `setupRTC()` — tested in Tests 3 & 6 (RTClib, set from `__DATE__` `__TIME__` on power loss); firmware driver pending
+- [◐] `setupOLED()` — tested in Tests 4–6 (U8g2 over I²C; `perun_firmware.ino` currently comments `Adafruit_SSD1306`); firmware driver pending
+- [◐] `setupSensors()` — AHT20 and TEMT6000 tested in Tests 1–6 (BMP280 not working); firmware driver pending
+- [◐] `loopRTC()` — tested in Test 6; firmware driver pending
+- [◐] `loopEnvironment()` — AHT20 tested in Tests 1–6 (BMP280 excluded); firmware driver pending
+- [◐] `loopLight()` — tested in Tests 1–6; firmware driver pending
+- [◐] `loopLog()` — tested during bench testing (CSV logging to SD with temperature, humidity, light, and RTC timestamps); firmware driver pending
+- [◐] `loopOLED()` — tested in Tests 4–6 (U8g2 page buffer mode on Uno); firmware driver pending
 
 ### Planned module files (not yet created)
 - [ ] `sensors.h` / `sensors.cpp`
@@ -85,16 +88,15 @@
 
 ## Next Immediate Steps
 
-1. Verify 0.96 inch OLED works on the shared I2C bus (address 0x3C typical)
-2. Acquire SmartElex level converter if not already on hand
-3. Implement `setupSD()` and `loopLog()` for CSV logging
-4. Implement `setupRTC()` and `loopRTC()` for timestamps
-5. Implement `setupSensors()`, `loopEnvironment()`, `loopLight()`
-6. Implement `setupOLED()` and `loopOLED()` for local readout
-7. Build physical prototype on breadboard/perfboard
-8. Run full integrated test (all modules + logging + display)
-9. Document verified wiring diagram and take photos
-10. Tag a release version
+1. Decide whether to replace the non-working BMP280 module or drop pressure from the v1 spec
+2. Align OLED library choice in `perun_firmware.ino` (U8g2 page-buffer used in Tests 4–6 vs `Adafruit_SSD1306` comment)
+3. Port tested `setupSD()` and `loopLog()` logic from `test 6.ino` into `perun_firmware.ino` / `storage/`
+4. Port tested `setupRTC()` and `loopRTC()` logic into `perun_firmware.ino` / `time/`
+5. Port tested `setupSensors()`, `loopEnvironment()`, and `loopLight()` logic into `perun_firmware.ino` / `sensors/`
+6. Port tested `setupOLED()` and `loopOLED()` logic into `perun_firmware.ino` / `display/`
+7. Build the permanent physical prototype on breadboard/perfboard with verified level shifting
+8. Document the verified wiring diagram and take photos
+9. Tag a release version
 
 ---
 

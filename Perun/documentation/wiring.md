@@ -5,6 +5,10 @@
 - **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together. Temperature, humidity, and light data were logged as CSV to the microSD card.
 - **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
 - **Test 3:** DS3231 RTC module — tested individually and working.
+- **Test 4:** 0.96 inch OLED display — tested individually and working.
+- **Test 5:** Light, humidity, and temperature readings — all three displaying correctly on the OLED.
+- **Test 5.5:** Experimental rain indicator using temperature trend and humidity — tested and working.
+- **Test 6:** Full integration — MicroSD card reader, AHT20, CJMCU TEMT6000, DS3231 RTC, and 0.96 inch OLED display working together with CSV logging (`WEATHER6.CSV`) and OLED readout. (BMP280 pressure excluded — its hardware is not working.)
 
 The pin assignments must be verified against the datasheets of the specific modules used before anything is connected on the final build.
 

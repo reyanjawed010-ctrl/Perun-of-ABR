@@ -43,6 +43,12 @@ The full weather station has not yet been physically built or deployed. Hardware
 
 This section will be updated as the project moves towards its first prototype.
 
+## Prototype Photos (Proof of Concept)
+
+| Live OLED readout (Test 5.5) | Prototype internals | Enclosure front view |
+| :---: | :---: | :---: |
+| ![0.96 inch OLED showing temperature, humidity, light, and rain indicator readings](Perun/documentation/images/oled-live-readout.jpg) | ![Top-down view inside the cardboard prototype enclosure with Arduino Uno R3, breadboard, 9 V battery, and wiring](Perun/documentation/images/prototype-internals.jpg) | ![Front view of the cardboard prototype enclosure with the OLED mounted in a cutout](Perun/documentation/images/prototype-enclosure.jpg) |
+
 ---
 
 *Built with the assistance of [OpenCode](https://opencode.ai) and [NVIDIA Nemotron 3 Ultra](https://www.nvidia.com/en-us/ai/nemotron-3-ultra/) — the actual thinking of this project is human, not AI slop.*

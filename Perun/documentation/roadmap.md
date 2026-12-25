@@ -4,7 +4,7 @@ Status labels: **Planned**, **In development**, **Implemented**, **Tested**. Onl
 
 ## Phase 0 — Repository foundations
 
-**Status: In development**
+**Status: Implemented**
 
 - Add contribution guidance and ignore rules.
 - Keep the README and project status accurate.
@@ -16,25 +16,25 @@ Status labels: **Planned**, **In development**, **Implemented**, **Tested**. Onl
 
 - Document the proposed hardware architecture.
 - Document proposed pin assignments and wiring considerations.
-- Record the proposed bill of materials.
+- Record the bill of materials.
 - Identify open questions and verification tasks.
 
 ## Phase 2 — Firmware skeleton
 
-**Status: Planned**
+**Status: Implemented**
 
-- Add configuration for pins and measurement intervals.
-- Implement a non-blocking main loop.
-- Add one sensor module at a time.
-- Bench-test each sensor when the hardware is available.
+- Add configuration for pins and measurement intervals (`Perun/firmware/config.h`).
+- Implement a non-blocking main loop skeleton (`Perun/firmware/perun_firmware.ino`).
+- Add one sensor module at a time (module stubs pending integration).
+- Bench-test each sensor (completed in `Perun/test*.ino`).
 
 ## Phase 3 — Integration
 
-**Status: Planned**
+**Status: In development**
 
-- Add real-time clock timestamps.
-- Add CSV logging to the microSD card.
-- Add local display output.
+- Add real-time clock timestamps (bench-tested in Test 6; firmware integration pending).
+- Add CSV logging to the microSD card (bench-tested in Tests 1, 2, and 6; firmware integration pending).
+- Add local display output (bench-tested in Tests 4, 5, 5.5, and 6; firmware integration pending).
 - Keep each module independent and replaceable.
 
 ## Phase 4 — Reliability
@@ -64,13 +64,17 @@ Status labels: **Planned**, **In development**, **Implemented**, **Tested**. Onl
 
 ## Current blockers
 
-- No physical hardware has been acquired for the final station.
-- Exact module variants and logic levels are unverified for the final build.
-- No firmware has been written.
-- No measurements or test results exist for the deployed station.
+- The BMP280 pressure sensor on the current AHT20+BMP280 module is not working (excluded from Test 6).
+- Exact module variants and logic levels have not yet been formally documented for the final build.
+- Working code is currently in standalone bench-test sketches (`Perun/test*.ino`); porting into `Perun/firmware/` modules is pending.
+- The final weather station enclosure and permanent build have not yet been assembled or deployed.
 
-Bench tests completed on individual modules:
+Bench tests completed on individual modules and integrated setups:
 
 - **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together. Temperature, humidity, and light data were logged as CSV to the microSD card.
 - **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
 - **Test 3:** DS3231 RTC module — tested individually and working.
+- **Test 4:** 0.96 inch OLED display — tested individually and working.
+- **Test 5:** Light, humidity, and temperature readings — all three displaying correctly on the OLED.
+- **Test 5.5:** Experimental rain indicator using temperature trend and humidity — tested and working.
+- **Test 6:** Full integration — MicroSD card reader, AHT20, CJMCU TEMT6000, DS3231 RTC, and 0.96 inch OLED display working together with CSV logging (`WEATHER6.CSV`) and OLED readout. (BMP280 pressure excluded — its hardware is not working.)

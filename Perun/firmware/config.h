@@ -78,7 +78,7 @@
 #define OLED_HEIGHT       64
 
 // ── SD card ───────────────────────────────────────────────────────────────
-#define LOG_FILENAME      "abr_log.csv"
+#define LOG_FILENAME      "PERUN.CSV" // 8.3 FAT filename format required by Arduino SD library
 #define LOG_BUFFER_SIZE   128
 
 // Compile-time buffer size warning

@@ -7,6 +7,10 @@ The pin assignments below are based on the confirmed hardware components. Indivi
 - **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together. Temperature, humidity, and light data were logged as CSV to the microSD card.
 - **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
 - **Test 3:** DS3231 RTC module — tested individually and working.
+- **Test 4:** 0.96 inch OLED display — tested individually and working.
+- **Test 5:** Light, humidity, and temperature readings — all three displaying correctly on the OLED.
+- **Test 5.5:** Experimental rain indicator using temperature trend and humidity — tested and working.
+- **Test 6:** Full integration — MicroSD card reader, AHT20, CJMCU TEMT6000, DS3231 RTC, and 0.96 inch OLED display working together with CSV logging (`WEATHER6.CSV`) and OLED readout. (BMP280 pressure excluded — its hardware is not working.)
 
 The pin assignments are subject to change as the project develops. Once a physical build is complete and tested, this document will be updated to reflect the confirmed assignments.
 
@@ -83,7 +87,8 @@ Used to shift 5 V logic signals from the Arduino Uno R3 to 3.3 V logic for modul
 |--------|--------------------------|-------|
 | DS3231 RTC | 0x68 | Fixed; verify for the specific module used |
 | AHT20 | 0x38 | Typical; verify |
-| BMP280 | 0x76 or 0x77 | Determined by the SDO pin; verify |
+| BMP280 | 0x76 or 0x77 | Determined by the SDO pin; verify (current unit not working) |
+| 0.96 inch SSD1306 OLED | 0x3C or 0x3D | Typical 0x3C; verify for the specific module used |
 
 These are typical values reported for these components. They are not confirmed for the specific modules that will be used. Verify before use.
 

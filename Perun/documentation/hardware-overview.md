@@ -6,13 +6,17 @@ Perun is intended to monitor temperature, relative humidity, atmospheric pressur
 
 ## Status
 
-Perun is in the planning stage. No physical station has been built. Individual components have been bench-tested:
+Perun is in the prototyping stage. The final physical station has not yet been assembled or deployed, but individual and integrated bench tests have been conducted:
 
 - **Test 1:** MicroSD card reader, AHT20+BMP280, and CJMCU TEMT6000 — all modules tested and working together. Temperature, humidity, and light data were logged as CSV to the microSD card.
 - **Test 2:** MicroSD card reader, CJMCU TEMT6000, and AHT20 — tested and working.
 - **Test 3:** DS3231 RTC module — tested individually and working.
+- **Test 4:** 0.96 inch OLED display — tested individually and working.
+- **Test 5:** Light, humidity, and temperature readings — all three displaying correctly on the OLED.
+- **Test 5.5:** Experimental rain indicator using temperature trend and humidity — tested and working.
+- **Test 6:** Full integration — MicroSD card reader, AHT20, CJMCU TEMT6000, DS3231 RTC, and 0.96 inch OLED display working together with CSV logging (`WEATHER6.CSV`) and OLED readout. (BMP280 pressure excluded — its hardware is not working.)
 
-All components and connections described here are proposals for the final build and are subject to change as the project develops.
+All components and connections described here remain subject to verification for the final deployed build.
 
 ---
 
@@ -46,13 +50,13 @@ The MicroSD module uses the SPI bus (chip-select D4). The 0.96 inch OLED display
 
 | Component | Role | Interface | Power rail | Status | Verification needed |
 |-----------|------|-----------|------------|--------|---------------------|
-| Arduino Uno R3 | Main microcontroller | — | External 5 V | Proposed, not acquired | Confirm board variant and logic level |
-| AHT20+BMP280 | Temperature, relative humidity and atmospheric pressure | I²C | 3.3 V | Proposed, not acquired | Confirm module regulator, 5 V tolerance and I²C addresses |
-| CJMCU TEMT6000 | Ambient light intensity | Analog (A0) | 3.3 V | Proposed, not acquired | Confirm module variant and analog output range |
-| DS3231 | Real-time clock | I²C | 5 V | Proposed, not acquired | Confirm module variant, battery type and I²C address |
-| MicroSD module | Local data storage | SPI | 3.3 V logic | Proposed, not acquired | Confirm logic voltage, level shifting and CS pin |
-| 0.96 inch SSD1306 OLED | Local display | I2C | 3.3 V (verify variant) | Proposed, not acquired | Confirm I2C address (typically 0x3C), logic voltage and level shifting |
-| SmartElex Bi-Directional Logic Level Converter | 5 V ↔ 3.3 V level shifting | — | 5 V / 3.3 V | Proposed, not acquired | Confirm converter pinout and channel count |
+| Arduino Uno R3 | Main microcontroller | — | External 5 V | Acquired, bench-tested | Confirm board variant and logic level |
+| AHT20+BMP280 | Temperature, relative humidity and atmospheric pressure | I²C | 3.3 V | Acquired, AHT20 bench-tested (BMP280 not working) | Confirm module regulator, 5 V tolerance and I²C addresses |
+| CJMCU TEMT6000 | Ambient light intensity | Analog (A0) | 3.3 V | Acquired, bench-tested | Confirm module variant and analog output range |
+| DS3231 | Real-time clock | I²C | 5 V | Acquired, bench-tested | Confirm module variant, battery type and I²C address |
+| MicroSD module | Local data storage | SPI | 3.3 V logic | Acquired, bench-tested | Confirm logic voltage, level shifting and CS pin |
+| 0.96 inch SSD1306 OLED | Local display | I2C | 3.3 V (verify variant) | Acquired, bench-tested (Tests 4–6) | Confirm I2C address (typically 0x3C), logic voltage and level shifting |
+| SmartElex Bi-Directional Logic Level Converter | 5 V ↔ 3.3 V level shifting | — | 5 V / 3.3 V | Acquired (see BOM) | Confirm converter pinout and channel count |
 
 ### Supporting components
 
